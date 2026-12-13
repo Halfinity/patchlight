@@ -1,6 +1,10 @@
-import type { Bucket, TriagedItem } from '../types'
+import type { Bucket, CvssSummary, TriagedItem } from '../types'
+import { compareItems } from './triage'
+import { meetsSeverity, type MinSeverity } from './severity'
 
 export type AddedWindow = 'any' | '7' | '30' | '90' | '365'
+/** Row order inside each group: CISA's dates (the default) or the CVSS base score, highest first. */
+export type SortOrder = 'urgency' | 'severity'
 
 export interface Filters {
   query: string
@@ -11,6 +15,9 @@ export interface Filters {
   addedWithin: AddedWindow
   /** Only entries CISA added since the reader's previous visit. */
   newOnly: boolean
+  /** Only entries whose CVSS rating is at least this. */
+  minSeverity: MinSeverity
+  sort: SortOrder
 }
 
 export const DEFAULT_FILTERS: Filters = {
@@ -21,6 +28,8 @@ export const DEFAULT_FILTERS: Filters = {
   vendor: '',
   addedWithin: 'any',
   newOnly: false,
+  minSeverity: 'any',
+  sort: 'urgency',
 }
 
 export function filtersActive(f: Filters): boolean {
@@ -31,7 +40,8 @@ export function filtersActive(f: Filters): boolean {
     f.watchlistOnly ||
     f.vendor !== '' ||
     f.addedWithin !== 'any' ||
-    f.newOnly
+    f.newOnly ||
+    f.minSeverity !== 'any'
   )
 }
 
@@ -50,8 +60,17 @@ function tokens(query: string): string[] {
     .filter((t) => t.length > 0)
 }
 
-/** `newIds` is the set of ids added since the previous visit; with none known, the "new" filter matches nothing. */
-export function applyFilters(items: TriagedItem[], f: Filters, pinned: Set<string>, newIds: Set<string> = new Set()): TriagedItem[] {
+/**
+ * `newIds` is the set of ids added since the previous visit; with none known, the "new" filter matches nothing.
+ * `cvss` is the daily score table; with none loaded, a severity filter matches nothing.
+ */
+export function applyFilters(
+  items: TriagedItem[],
+  f: Filters,
+  pinned: Set<string>,
+  newIds: Set<string> = new Set(),
+  cvss: Map<string, CvssSummary> = new Map(),
+): TriagedItem[] {
   const toks = tokens(f.query)
   const vendor = f.vendor.toLowerCase()
   const maxAge = f.addedWithin === 'any' ? Number.POSITIVE_INFINITY : Number(f.addedWithin)
@@ -63,12 +82,21 @@ export function applyFilters(items: TriagedItem[], f: Filters, pinned: Set<strin
     if (vendor && e.vendorProject.toLowerCase() !== vendor) return false
     if (item.ageDays > maxAge) return false
     if (f.newOnly && !newIds.has(e.cveID)) return false
+    if (f.minSeverity !== 'any' && !meetsSeverity(cvss.get(e.cveID), f.minSeverity)) return false
     if (toks.length > 0) {
       const hay = `${e.cveID} ${e.vendorProject} ${e.product} ${e.vulnerabilityName} ${e.shortDescription} ${(e.cwes ?? []).join(' ')}`.toLowerCase()
       for (const t of toks) if (!hay.includes(t)) return false
     }
     return true
   })
+}
+
+/** Groups keep their order; inside a group, "severity" puts the highest CVSS base score first and unscored entries last. */
+export function orderItems(items: TriagedItem[], sort: SortOrder, cvss: Map<string, CvssSummary>): TriagedItem[] {
+  if (sort === 'urgency') return items
+  const BUCKET: Record<Bucket, number> = { 'patch-now': 0, watch: 1, context: 2 }
+  const score = (i: TriagedItem) => cvss.get(i.entry.cveID)?.baseScore ?? -1
+  return items.slice().sort((a, b) => BUCKET[a.bucket] - BUCKET[b.bucket] || score(b) - score(a) || compareItems(a, b))
 }
 
 /** Vendors sorted by how many entries they have, for the vendor filter. */

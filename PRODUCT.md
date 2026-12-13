@@ -24,7 +24,7 @@ Static single-page app (React, TypeScript, Vite, custom CSS), hash routes: queue
 
 ## Capabilities and Constraints
 
-Search; filters (group, vendor, added-within, ransomware, watchlist); detail view with CVSS when available, dates, CISA notes and links, NVD references grouped as fixes, exploit references and other; personal watchlist (pins and followed vendors/products/CVE ids); light, dark and auto theme; loading, empty, error, stale and sample states. Constraints: no accounts, no backend, no paid APIs or keys; free-tier rate limits (NVD 5 requests per 30 seconds without a key); CISA does not allow browser fetches, so the catalog ships as a snapshot; exploit references are external links only, never code. Never invent vulnerability facts or source citations; sample data must always be labelled.
+Search; filters (group, vendor, added-within, severity at least, ransomware, watchlist, since last visit) and order (CISA dates or CVSS score); CVSS base score and rating on every row from a daily NVD table; detail view with CVSS, dates, CISA notes and links, NVD references grouped as fixes, exploit references and other; personal watchlist (pins and followed vendors/products/CVE ids); light, dark and auto theme; loading, empty, error, stale and sample states. Constraints: no accounts, no backend, no paid APIs or keys; free-tier rate limits (NVD 5 requests per 30 seconds without a key); CISA does not allow browser fetches, so the catalog ships as a snapshot; exploit references are external links only, never code. Never invent vulnerability facts or source citations; sample data must always be labelled.
 
 ## Brand Commitments
 

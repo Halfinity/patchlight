@@ -39,7 +39,9 @@ export function AboutPage({ prefs, onPrefs }: Props) {
           <div>
             <dt>NVD (National Vulnerability Database)</dt>
             <dd>
-              Fetched on demand when you open a vulnerability: description, CVSS score and vector, weakness ids and tagged references.{' '}
+              Two uses. The CVSS base score on every row comes from a table the daily snapshot job pulls from NVD for the whole catalog
+              (NVD’s own score first, then the CNA’s; the newest CVSS version first), so the queue needs no NVD request from your browser.
+              A detail page then fetches the full record on demand: description, vector, weakness ids and tagged references.{' '}
               <a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noopener noreferrer">
                 nvd.nist.gov
               </a>
@@ -72,8 +74,9 @@ export function AboutPage({ prefs, onPrefs }: Props) {
           </div>
         </dl>
         <p className="muted small">
-          All sources are free and public, need no account or API key, and are called directly from your browser. Nothing about you leaves this
-          page except those requests: EPSS lookups carry the ids in “Patch now” and “Watch” (which your watchlist shapes), and NVD or CVE.org
+          All sources are free and public and need no account or API key. The CVSS table is pulled from NVD once a day by a scheduled job and
+          shipped with the site as a static file, so your browser asks this site, not NVD, for row severities; everything else is called
+          directly from your browser. Nothing about you leaves this page except those requests: EPSS lookups carry the ids in “Patch now” and “Watch” (which your watchlist shapes), and NVD or CVE.org
           lookups carry the id of each page you open.
         </p>
       </section>
@@ -105,6 +108,16 @@ export function AboutPage({ prefs, onPrefs }: Props) {
           <div>
             <dt>Context</dt>
             <dd>Everything else in the catalog, newest first. Collapsed by default so the queue stays short; search reaches into it.</dd>
+          </div>
+          <div>
+            <dt>Severity</dt>
+            <dd>
+              The badge on each row is the CVSS base score with the rating NVD publishes for it; where NVD publishes no rating, the CVSS v3
+              ranges apply (Critical 9.0 to 10.0, High 7.0 to 8.9, Medium 4.0 to 6.9, Low 0.1 to 3.9). Older entries scored only under CVSS 2
+              keep NVD’s v2 rating, which never says “critical”. Severity never moves an entry between groups: the groups follow CISA’s dates,
+              because every entry here is already exploited. To look at the catalog by severity instead, use the Severity filter or order a
+              group by CVSS score.
+            </dd>
           </div>
         </dl>
         <p className="muted small">
@@ -145,7 +158,7 @@ export function AboutPage({ prefs, onPrefs }: Props) {
         </h2>
         <label className="check">
           <input type="checkbox" checked={prefs.enrichFromApis} onChange={(e) => onPrefs({ enrichFromApis: e.target.checked })} />
-          <span>Look up descriptions, CVSS and EPSS from NVD, CVE.org and FIRST</span>
+          <span>Look up full records and EPSS from NVD, CVE.org and FIRST (the daily CVSS table ships with the site and is always shown)</span>
         </label>
         <label className="check">
           <input type="checkbox" checked={prefs.expandContext} onChange={(e) => onPrefs({ expandContext: e.target.checked })} />
@@ -160,7 +173,7 @@ export function AboutPage({ prefs, onPrefs }: Props) {
         <h2 id="license-heading" className="panel-title">
           Licensing and attribution
         </h2>
-        <p className="about-notice">This product uses data from the NVD API but is not endorsed or certified by the NVD.</p>
+        <p className="about-notice">This product uses the NVD API but is not endorsed or certified by the NVD.</p>
         <dl className="facts facts-stack">
           <div>
             <dt>CISA KEV</dt>

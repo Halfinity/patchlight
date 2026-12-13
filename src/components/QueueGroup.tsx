@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Bucket, DataProvenance, EpssScore, TriagedItem } from '../types'
+import type { Bucket, CvssSummary, DataProvenance, EpssScore, TriagedItem } from '../types'
 import { freshness } from '../lib/freshness'
 import { formatDate } from '../lib/time'
 import { BUCKET_META } from '../lib/triage'
@@ -15,6 +15,7 @@ interface Props {
   pinnedSet: Set<string>
   onTogglePin: (id: string) => void
   epss: Map<string, EpssScore>
+  cvss: Map<string, CvssSummary>
   /** Ids added since the reader's previous visit; rows carry a mark. */
   newIds: Set<string>
   /** Start collapsed, showing only the heading and a button to expand. */
@@ -27,7 +28,7 @@ interface Props {
 const nf = new Intl.NumberFormat('en')
 const countLabel = (n: number) => (n === 1 ? '1 entry' : `${nf.format(n)} entries`)
 
-export function QueueGroup({ bucket, items, pinnedSet, onTogglePin, epss, newIds, collapsed = false, pageSize = 40, filtered, provenance }: Props) {
+export function QueueGroup({ bucket, items, pinnedSet, onTogglePin, epss, cvss, newIds, collapsed = false, pageSize = 40, filtered, provenance }: Props) {
   const meta = BUCKET_META[bucket]
   // A group that starts collapsed can be opened by the reader; an expanded one is always open.
   const [userOpened, setUserOpened] = useState(false)
@@ -54,7 +55,7 @@ export function QueueGroup({ bucket, items, pinnedSet, onTogglePin, epss, newIds
         <div className="group-tools">
           {copyable && (
             <CopyButton
-              text={() => groupAsText(bucket, items, provenance, new Date())}
+              text={() => groupAsText(bucket, items, provenance, new Date(), cvss)}
               label={filtered ? `Copy these ${nf.format(items.length)} as text` : 'Copy as text'}
               copiedLabel="Copied to clipboard"
             />
@@ -89,6 +90,7 @@ export function QueueGroup({ bucket, items, pinnedSet, onTogglePin, epss, newIds
                     pinned={pinnedSet.has(item.entry.cveID)}
                     onTogglePin={onTogglePin}
                     epss={epss.get(item.entry.cveID)}
+                    cvss={cvss.get(item.entry.cveID)}
                     isNew={newIds.has(item.entry.cveID)}
                   />
                 ))}

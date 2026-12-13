@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type BadgeTone = 'kev' | 'ransomware' | 'due' | 'watch' | 'pin' | 'neutral' | 'alert' | 'sample'
+export type BadgeTone = 'kev' | 'ransomware' | 'due' | 'watch' | 'neutral' | 'critical' | 'high' | 'medium' | 'low'
 
 export function Badge({ tone = 'neutral', children, title }: { tone?: BadgeTone; children: ReactNode; title?: string }) {
   return (

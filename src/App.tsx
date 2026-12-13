@@ -3,10 +3,12 @@ import { useKev } from './hooks/useKev'
 import { usePrefs } from './hooks/usePrefs'
 import { useWatchlist } from './hooks/useWatchlist'
 import { useEpss } from './hooks/useEpss'
+import { useCvss } from './hooks/useCvss'
 import { useHashRoute } from './hooks/useHashRoute'
 import { useLastVisit } from './hooks/useLastVisit'
 import { newSinceVisit } from './lib/visits'
-import { applyFilters, asCveId, DEFAULT_FILTERS, filtersActive, vendorOptions, type Filters } from './lib/search'
+import { applyFilters, asCveId, DEFAULT_FILTERS, filtersActive, orderItems, vendorOptions, type Filters } from './lib/search'
+import { severityOf } from './lib/severity'
 import { groupByBucket, triageAll } from './lib/triage'
 import { TopBar } from './components/TopBar'
 import { StatusLine } from './components/StatusLine'
@@ -44,6 +46,8 @@ export default function App() {
   const baseItems = useMemo(() => (dataset ? triageAll(dataset.entries, wl.watch, today) : []), [dataset, wl.watch, today])
   const epssIds = useMemo(() => baseItems.filter((i) => i.bucket !== 'context').map((i) => i.entry.cveID), [baseItems])
   const epss = useEpss(epssIds, prefs.enrichFromApis && dataset !== null)
+  // The CVSS table is a static file shipped with the site, so it needs no third-party permission.
+  const cvss = useCvss(dataset !== null)
   const items = useMemo(() => (dataset && epss.scores.size > 0 ? triageAll(dataset.entries, wl.watch, today, epss.scores) : baseItems), [dataset, wl.watch, today, epss.scores, baseItems])
   const grouped = useMemo(() => groupByBucket(items), [items])
   const byId = useMemo(() => new Map(items.map((i) => [i.entry.cveID, i])), [items])
@@ -51,7 +55,11 @@ export default function App() {
   const vendorNames = useMemo(() => vendors.map((v) => v.name), [vendors])
 
   const newIds = useMemo(() => newSinceVisit(items, lastVisit), [items, lastVisit])
-  const filtered = useMemo(() => applyFilters(items, filters, wl.pinnedSet, newIds), [items, filters, wl.pinnedSet, newIds])
+  const filtered = useMemo(
+    () => orderItems(applyFilters(items, filters, wl.pinnedSet, newIds, cvss.scores), filters.sort, cvss.scores),
+    [items, filters, wl.pinnedSet, newIds, cvss.scores],
+  )
+  const criticalNow = useMemo(() => grouped['patch-now'].filter((i) => severityOf(cvss.scores.get(i.entry.cveID)) === 'critical').length, [grouped, cvss.scores])
   const filteredGroups = useMemo(() => groupByBucket(filtered), [filtered])
   const isFiltering = filtersActive(filters)
 
@@ -140,6 +148,7 @@ export default function App() {
                   watchMatches={watchMatches}
                   now={today}
                   lastVisit={lastVisit ? { at: lastVisit, added: newIds.size } : null}
+                  criticalNow={criticalNow}
                 />
                 <div className="overview">
                   <Extent grouped={grouped} total={items.length} bucket={filters.bucket} onBucket={(bucket) => setFilters((f) => ({ ...f, bucket }))} />
@@ -154,7 +163,13 @@ export default function App() {
                   onLookup={openCve}
                   hasWatchlist={wl.watch.pinned.length > 0 || wl.watch.following.length > 0}
                   newCount={lastVisit ? newIds.size : null}
+                  cvssStatus={cvss.status}
                 />
+                {cvss.status === 'error' && (
+                  <p className="muted small inline-note" role="status">
+                    CVSS scores are unavailable right now ({cvss.message}). Groups do not depend on them.
+                  </p>
+                )}
                 {epss.status === 'error' && (
                   <p className="muted small inline-note" role="status">
                     EPSS scores are unavailable right now ({epss.message}). Groups do not depend on them.
@@ -168,6 +183,7 @@ export default function App() {
                       pinnedSet={wl.pinnedSet}
                       onTogglePin={wl.togglePin}
                       epss={epss.scores}
+                      cvss={cvss.scores}
                       newIds={newIds}
                       filtered={isFiltering}
                       provenance={dataset.provenance}
@@ -180,6 +196,7 @@ export default function App() {
                       pinnedSet={wl.pinnedSet}
                       onTogglePin={wl.togglePin}
                       epss={epss.scores}
+                      cvss={cvss.scores}
                       newIds={newIds}
                       filtered={isFiltering}
                       provenance={dataset.provenance}
@@ -192,6 +209,7 @@ export default function App() {
                       pinnedSet={wl.pinnedSet}
                       onTogglePin={wl.togglePin}
                       epss={epss.scores}
+                      cvss={cvss.scores}
                       newIds={newIds}
                       filtered={isFiltering}
                       collapsed={!prefs.expandContext && !isFiltering}
@@ -209,6 +227,8 @@ export default function App() {
             cveId={route.id}
             item={byId.get(route.id) ?? null}
             provenance={dataset.provenance}
+            cvss={cvss.scores.get(route.id) ?? null}
+            cvssAsOf={cvss.fetchedAt}
             pinned={wl.pinnedSet.has(route.id)}
             onTogglePin={wl.togglePin}
             isFollowing={wl.isFollowing}
@@ -231,6 +251,7 @@ export default function App() {
             onUnfollow={wl.unfollow}
             onClear={wl.clearAll}
             epss={epss.scores}
+            cvss={cvss.scores}
             vendors={vendorNames}
             incoming={route.share ?? null}
             onIncomingDone={finishShare}
@@ -246,7 +267,7 @@ export default function App() {
             <a href="#/about">About the data</a>. No accounts, no tracking, no server-side storage.
           </p>
           <p className="footer-notice">
-            This product uses data from the NVD API but is not endorsed or certified by the NVD. CVE and CWE are trademarks of The MITRE
+            This product uses the NVD API but is not endorsed or certified by the NVD. CVE and CWE are trademarks of The MITRE
             Corporation. EPSS scores are published by FIRST. Full <a href="#/about">licensing and attribution</a>.
           </p>
         </div>

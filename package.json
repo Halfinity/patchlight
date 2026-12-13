@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/snapshot-kev.mjs && tsc -b && vite build",
+    "build": "node scripts/snapshot-kev.mjs && node scripts/snapshot-cvss.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "snapshot": "node scripts/snapshot-kev.mjs",
+    "snapshot": "node scripts/snapshot-kev.mjs && node scripts/snapshot-cvss.mjs",
     "check": "npm run lint && tsc -b && vitest run"
   },
   "dependencies": {

@@ -27,6 +27,9 @@ tracking, and nothing to pay for. It is a static site you can host anywhere for 
   current.
 - **A watchlist that travels.** Follow vendors and products, pin CVEs. Hand the list to a colleague as a link;
   nothing is uploaded, and the recipient is asked before anything is added.
+- **Severity by CVSS, on every row.** A daily job pulls CVSS base scores for the whole catalog from NVD, so each row
+  carries its score and rating, the headline counts the criticals, and the queue can be filtered or ordered by severity.
+  Severity never moves an entry between groups: the groups follow CISA's dates.
 - **Copy as text.** Any group becomes a numbered, pasteable summary with dates, reasons and NVD links, ready for a
   ticket or a chat.
 - **Keyboard first.** Press `/` to search from anywhere. Everything works with a keyboard and a screen reader.
@@ -47,7 +50,7 @@ interface; JetBrains Mono is used only for CVE ids and CVSS vectors. See `DESIGN
 | Source | Used for | Limitation | How Patchlight copes |
 | --- | --- | --- | --- |
 | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) JSON | The catalog itself | `cisa.gov` sends no CORS header, so browsers on another origin cannot fetch it | A snapshot is committed at `public/data/kev.json`, written by `scripts/snapshot-kev.mjs` at build time and refreshed daily by a GitHub Action. On Cloudflare Pages a small function at `/api/kev` proxies the live file with a one-hour edge cache. |
-| [NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities) | Description, CVSS, CWE, references | 5 requests per rolling 30 s per address without a key | Plain GETs, queued 6.5 s apart, cached in the browser for 7 days. Only an open detail page triggers a request. |
+| [NVD CVE API 2.0](https://nvd.nist.gov/developers/vulnerabilities) | CVSS base scores for every KEV entry (daily table); description, CWE, references on demand | 5 requests per rolling 30 s per address without a key | The daily job sends one or two `hasKev` page requests and commits `public/data/cvss.json`. The browser sends plain GETs only for an open detail page, queued 6.5 s apart, cached for 7 days. |
 | [CVE.org record (cvelistV5)](https://github.com/CVEProject/cvelistV5) | Fallback for the above | Per-CVE only | Used only when NVD fails or has no record. |
 | [FIRST EPSS](https://www.first.org/epss/) | Exploitation-probability context | Lookup API, not for bulk sync | Fetched in batches of 100 for the Patch now and Watch groups only, cached 24 h. Never decides a group. |
 
@@ -56,8 +59,8 @@ released more recently), then bundled sample data (17 real entries frozen at bui
 everywhere).
 
 How often it updates: the snapshot refreshes once a day (06:17 UTC) when CISA's catalog version changed; the
-Cloudflare proxy re-reads cisa.gov at most once an hour; EPSS scores are re-fetched after 24 hours; NVD records
-after 7 days. A copy is flagged as possibly out of date when CISA's release is older than 72 hours.
+Cloudflare proxy re-reads cisa.gov at most once an hour; the CVSS table is re-pulled from NVD once a day by the same
+job; EPSS scores are re-fetched after 24 hours; NVD records after 7 days. A copy is flagged as possibly out of date when CISA's release is older than 72 hours.
 
 ## Grouping rules
 
@@ -88,6 +91,7 @@ Refresh the snapshot by hand:
 
 ```powershell
 node scripts/snapshot-kev.mjs
+node scripts/snapshot-cvss.mjs
 ```
 
 Checks (oxlint, strict TypeScript, vitest):
@@ -96,7 +100,7 @@ Checks (oxlint, strict TypeScript, vitest):
 npm run check
 ```
 
-Production build (refreshes the KEV snapshot first; a failed fetch keeps the previous one):
+Production build (refreshes the KEV snapshot first and, unless `public/data/cvss.json` was pulled in the last 20 hours, the NVD CVSS table; a failed fetch keeps the previous file):
 
 ```powershell
 npm run build
@@ -108,19 +112,21 @@ npm run build
 index.html                   entry; sets the theme before first paint (public/theme.js)
 public/
   data/kev.json              committed CISA KEV snapshot (refreshed daily)
+  data/cvss.json             committed NVD CVSS table for every KEV entry (refreshed daily)
   manifest.webmanifest       installable as a web app
   _headers                   Cloudflare Pages headers incl. a strict Content-Security-Policy
 functions/api/kev.ts         optional Cloudflare Pages Function: same-origin proxy of cisa.gov
 scripts/snapshot-kev.mjs     fetches CISA KEV into public/data/kev.json
+scripts/snapshot-cvss.mjs    fetches CVSS for every KEV entry from NVD into public/data/cvss.json
 .github/workflows/           daily snapshot refresh
 src/
-  data/        kev.ts (loader with fallbacks), epss.ts, cve.ts (NVD + CVE.org), sample.ts (generated)
-  lib/         triage.ts (grouping rules), search.ts (filters), share.ts (watchlist links),
+  data/        kev.ts (loader with fallbacks), cvss.ts (daily score table), epss.ts, cve.ts (NVD + CVE.org), sample.ts (generated)
+  lib/         triage.ts (grouping rules), search.ts (filters and order), severity.ts (CVSS rating), share.ts (watchlist links),
                exportText.ts (copy as text), visits.ts (since last visit), kevNotes.ts, time.ts,
                storage.ts, freshness.ts
-  hooks/       useKev, useEpss, useCveDetails, useWatchlist, usePrefs, useHashRoute, useLastVisit
+  hooks/       useKev, useCvss, useEpss, useCveDetails, useWatchlist, usePrefs, useHashRoute, useLastVisit
   components/  TopBar, StatusLine, Extent, Activity, DataNotice, FilterBar, QueueGroup,
-               LightCharacter, VulnRow, DetailView, WatchlistPage, AboutPage, CopyButton, States
+               LightCharacter, VulnRow, Badge, DetailView, WatchlistPage, AboutPage, CopyButton, States
   App.css      component styles        index.css   tokens, themes, base
 ```
 
@@ -152,8 +158,9 @@ Build with `npm run build` and publish the `dist` folder. The app skips the prox
 
 ### Keeping the snapshot fresh
 
-`.github/workflows/refresh-kev.yml` runs daily at 06:17 UTC, fetches the catalog and commits `public/data/kev.json`
-when CISA's catalog version changed. Git-connected hosts redeploy on that commit. The workflow needs the
+`.github/workflows/refresh-kev.yml` runs daily at 06:17 UTC, fetches the catalog and the NVD CVSS scores for every
+entry, and commits `public/data/kev.json` and `public/data/cvss.json` when either changed. A failed NVD pull is shown
+on the run but does not block the KEV commit. Git-connected hosts redeploy on that commit. The workflow needs the
 repository's "Read and write" workflow permission (Settings, Actions, General). GitHub disables scheduled
 workflows in repositories with no activity for 60 days; the daily commit counts as activity while CISA keeps
 publishing, but check the Actions tab after a quiet month.

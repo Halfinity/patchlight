@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { KevEntry } from '../../types'
-import { applyFilters, asCveId, DEFAULT_FILTERS, vendorOptions } from '../search'
+import { applyFilters, asCveId, DEFAULT_FILTERS, vendorOptions, orderItems } from '../search'
 import { triageAll } from '../triage'
 
 const today = new Date(Date.UTC(2026, 11, 12))
@@ -69,5 +69,29 @@ describe('vendorOptions', () => {
       { name: 'Beta', count: 2 },
       { name: 'Acme', count: 1 },
     ])
+  })
+})
+
+describe('severity filter and order', () => {
+  const none = new Set<string>()
+  const cvss = new Map([
+    ['CVE-2026-0001', { version: '3.1', baseScore: 5.3, baseSeverity: 'MEDIUM', vectorString: '', source: 'nvd@nist.gov' }],
+    ['CVE-2026-0002', { version: '3.1', baseScore: 9.8, baseSeverity: 'CRITICAL', vectorString: '', source: 'nvd@nist.gov' }],
+  ])
+  it('keeps only entries at or above the chosen rating, dropping unscored ones', () => {
+    expect(applyFilters(items, { ...DEFAULT_FILTERS, minSeverity: 'medium' }, none, new Set(), cvss).map((i) => i.entry.cveID).sort()).toEqual(['CVE-2026-0001', 'CVE-2026-0002'])
+    expect(applyFilters(items, { ...DEFAULT_FILTERS, minSeverity: 'critical' }, none, new Set(), cvss).map((i) => i.entry.cveID)).toEqual(['CVE-2026-0002'])
+    expect(applyFilters(items, { ...DEFAULT_FILTERS, minSeverity: 'low' }, none)).toEqual([])
+  })
+  it('orders by score inside each group and leaves groups in place', () => {
+    const ordered = orderItems(items, 'severity', cvss)
+    const buckets = ordered.map((i) => i.bucket)
+    expect(buckets).toEqual(buckets.slice().sort((a, b) => ['patch-now', 'watch', 'context'].indexOf(a) - ['patch-now', 'watch', 'context'].indexOf(b)))
+    const unscored = ordered.filter((i) => !cvss.has(i.entry.cveID))
+    for (const u of unscored) {
+      const same = ordered.filter((i) => i.bucket === u.bucket)
+      expect(same.indexOf(u)).toBe(same.length - 1 - [...same].reverse().indexOf(u))
+    }
+    expect(orderItems(items, 'urgency', cvss)).toBe(items)
   })
 })

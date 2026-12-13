@@ -1,6 +1,6 @@
 name: Refresh KEV snapshot
 
-# Pulls the CISA KEV catalog once a day and commits public/data/kev.json when it changed.
+# Pulls the CISA KEV catalog and NVD CVSS scores once a day and commits public/data/*.json when they changed.
 # A connected Cloudflare Pages (or any Git-based static host) project redeploys on the commit.
 on:
   schedule:
@@ -22,14 +22,21 @@ jobs:
         run: node scripts/snapshot-kev.mjs
         env:
           KEV_SNAPSHOT_STRICT: '1'
+      - name: Fetch CVSS scores from NVD
+        # A failure is shown on the run but does not stop the KEV commit: the previous table keeps the site usable.
+        continue-on-error: true
+        run: node scripts/snapshot-cvss.mjs
+        env:
+          CVSS_SNAPSHOT_FORCE: '1'
+          CVSS_SNAPSHOT_STRICT: '1'
       - name: Commit snapshot when it changed
         run: |
-          git add public/data/kev.json
+          git add public/data/kev.json public/data/cvss.json
           if git diff --cached --quiet; then
             echo "Snapshot unchanged."
             exit 0
           fi
           git config user.name "patchlight-bot"
           git config user.email "patchlight-bot@users.noreply.github.com"
-          git commit -m "chore(data): refresh CISA KEV snapshot"
+          git commit -m "chore(data): refresh CISA KEV snapshot and NVD CVSS scores"
           git push

@@ -1,11 +1,12 @@
 import { useMemo, useState } from 'react'
-import type { CveDetails, DataProvenance, TriagedItem } from '../types'
+import type { CveDetails, CvssSummary, DataProvenance, TriagedItem } from '../types'
 import { useCveDetails } from '../hooks/useCveDetails'
 import { hrefFor } from '../hooks/useHashRoute'
 import { parseNotes } from '../lib/kevNotes'
 import { formatDate, formatDateTime, relativeDays } from '../lib/time'
 import { BUCKET_META, productLabel } from '../lib/triage'
 import { freshness, originLabel } from '../lib/freshness'
+import { SEVERITY_LABEL, scorerName, severityOf } from '../lib/severity'
 import { Badge } from './Badge'
 import { ErrorState } from './States'
 
@@ -13,6 +14,9 @@ interface Props {
   cveId: string
   item: TriagedItem | null
   provenance: DataProvenance
+  /** Score from the daily NVD table, shown before (and without) the on-demand lookup. */
+  cvss: CvssSummary | null
+  cvssAsOf: string | null
   pinned: boolean
   onTogglePin: (id: string) => void
   isFollowing: (term: string) => boolean
@@ -28,7 +32,7 @@ const EXPLOIT_TAGS = new Set(['exploit'])
 const FIX_TAGS = new Set(['patch', 'vendor advisory', 'mitigation'])
 
 export function DetailView(props: Props) {
-  const { cveId, item, provenance, pinned, onTogglePin, isFollowing, onFollow, onUnfollow, enrichEnabled, onEnableEnrich } = props
+  const { cveId, item, provenance, cvss, cvssAsOf, pinned, onTogglePin, isFollowing, onFollow, onUnfollow, enrichEnabled, onEnableEnrich } = props
   const [attempt, setAttempt] = useState(0)
   const details = useCveDetails(cveId, enrichEnabled, attempt)
   const entry = item?.entry ?? null
@@ -111,6 +115,15 @@ export function DetailView(props: Props) {
                   {item && Number.isFinite(item.dueInDays) && <span className="muted">({item.dueInDays >= 0 ? relativeDays(-item.dueInDays) : `passed ${relativeDays(-item.dueInDays)}`})</span>}
                 </dd>
               </div>
+              {cvss && severityOf(cvss) !== 'none' && (
+                <div>
+                  <dt>Severity (CVSS {cvss.version})</dt>
+                  <dd>
+                    <strong>{cvss.baseScore.toFixed(1)}</strong> {SEVERITY_LABEL[severityOf(cvss)]}, scored by {scorerName(cvss.source)}{' '}
+                    <span className="muted">(NVD table{cvssAsOf ? `, pulled ${formatDate(cvssAsOf)}` : ''})</span>
+                  </dd>
+                </div>
+              )}
               <div>
                 <dt>Ransomware campaign use</dt>
                 <dd>{entry.knownRansomwareCampaignUse === 'Known' ? 'Known' : 'Unknown (not reported by CISA)'}</dd>
@@ -372,12 +385,6 @@ function host(url: string): string {
 }
 
 /** NVD identifies scorers by e-mail address; show something a reader recognises instead. */
-function scorerName(source: string): string {
-  if (source === 'nvd@nist.gov') return 'NIST NVD'
-  if (source.includes('@')) return source.split('@')[1]
-  return source
-}
-
 function titleCase(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase()
 }

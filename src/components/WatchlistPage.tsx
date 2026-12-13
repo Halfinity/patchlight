@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import type { EpssScore, TriagedItem, WatchState } from '../types'
+import type { CvssSummary, EpssScore, TriagedItem, WatchState } from '../types'
 import { hrefFor } from '../hooks/useHashRoute'
 import { shareDiff, shareUrl, type ShareState } from '../lib/share'
 import { VulnRow } from './VulnRow'
@@ -16,13 +16,14 @@ interface Props {
   onUnfollow: (term: string) => void
   onClear: () => void
   epss: Map<string, EpssScore>
+  cvss: Map<string, CvssSummary>
   vendors: string[]
   /** A list carried in by a shared link, waiting for the reader's decision. */
   incoming: ShareState | null
   onIncomingDone: () => void
 }
 
-export function WatchlistPage({ watch, pinnedSet, items, byId, onTogglePin, onFollow, onUnfollow, onClear, epss, vendors, incoming, onIncomingDone }: Props) {
+export function WatchlistPage({ watch, pinnedSet, items, byId, onTogglePin, onFollow, onUnfollow, onClear, epss, cvss, vendors, incoming, onIncomingDone }: Props) {
   const [term, setTerm] = useState('')
   const [message, setMessage] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
@@ -161,7 +162,7 @@ export function WatchlistPage({ watch, pinnedSet, items, byId, onTogglePin, onFo
           <ol className="rows" role="list">
             {pinnedItems.map((item, i) =>
               item ? (
-                <VulnRow key={item.entry.cveID} item={item} pinned onTogglePin={onTogglePin} epss={epss.get(item.entry.cveID)} />
+                <VulnRow key={item.entry.cveID} item={item} pinned onTogglePin={onTogglePin} epss={epss.get(item.entry.cveID)} cvss={cvss.get(item.entry.cveID)} />
               ) : (
                 <MissingRow key={watch.pinned[i]} id={watch.pinned[i]} onTogglePin={onTogglePin} />
               ),
@@ -185,7 +186,7 @@ export function WatchlistPage({ watch, pinnedSet, items, byId, onTogglePin, onFo
         ) : (
           <ol className="rows" role="list">
             {matching.slice(0, 60).map((item) => (
-              <VulnRow key={item.entry.cveID} item={item} pinned={false} onTogglePin={onTogglePin} epss={epss.get(item.entry.cveID)} />
+              <VulnRow key={item.entry.cveID} item={item} pinned={false} onTogglePin={onTogglePin} epss={epss.get(item.entry.cveID)} cvss={cvss.get(item.entry.cveID)} />
             ))}
           </ol>
         )}

@@ -12,11 +12,13 @@ interface Props {
   now: Date
   /** Previous visit and how many entries were added since; null on a first visit. */
   lastVisit: { at: Date; added: number } | null
+  /** "Patch now" entries NVD rates critical; 0 when the CVSS table is not loaded. */
+  criticalNow: number
 }
 
 const nf = new Intl.NumberFormat('en')
 
-export function StatusLine({ provenance, grouped, total, followingCount, watchMatches, now, lastVisit }: Props) {
+export function StatusLine({ provenance, grouped, total, followingCount, watchMatches, now, lastVisit, criticalNow }: Props) {
   const patch = grouped['patch-now'].length
   const watch = grouped.watch.length
   const released = parseIsoDate(provenance.dateReleased)
@@ -34,7 +36,7 @@ export function StatusLine({ provenance, grouped, total, followingCount, watchMa
         ) : (
           <>
             {nf.format(total)} vulnerabilities are known to be exploited. <em>{patch === 0 ? 'None' : nf.format(patch)}</em>{' '}
-            {patch === 1 ? 'needs' : 'need'} patching now, {watch === 0 ? 'none' : nf.format(watch)} {watch === 1 ? 'is' : 'are'} worth watching
+            {patch === 1 ? 'needs' : 'need'} patching now{criticalNow > 0 && <>, {criticalNow === patch ? (patch === 1 ? 'rated' : 'all rated') : `${nf.format(criticalNow)} of them rated`} critical</>}, {watch === 0 ? 'none' : nf.format(watch)} {watch === 1 ? 'is' : 'are'} worth watching
             {followingCount > 0 && (
               <>
                 , and {watchMatches === 0 ? 'none' : nf.format(watchMatches)} {watchMatches === 1 ? 'matches' : 'match'} what you follow

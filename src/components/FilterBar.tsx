@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Bucket } from '../types'
-import type { AddedWindow, Filters } from '../lib/search'
+import type { AddedWindow, Filters, SortOrder } from '../lib/search'
+import type { MinSeverity } from '../lib/severity'
 import { DEFAULT_FILTERS, filtersActive } from '../lib/search'
 import { BUCKET_META } from '../lib/triage'
 
@@ -16,9 +17,12 @@ interface Props {
   hasWatchlist: boolean
   /** Entries added since the previous visit, or null on a first visit. */
   newCount: number | null
+  /** The daily CVSS table: "ready" enables the severity controls. */
+  cvssStatus: 'idle' | 'loading' | 'ready' | 'error'
 }
 
-export function FilterBar({ filters, onChange, vendors, resultCount, lookupId, onLookup, hasWatchlist, newCount }: Props) {
+export function FilterBar({ filters, onChange, vendors, resultCount, lookupId, onLookup, hasWatchlist, newCount, cvssStatus }: Props) {
+  const hasCvss = cvssStatus === 'ready'
   const id = useId()
   const set = <K extends keyof Filters>(key: K, value: Filters[K]) => onChange({ ...filters, [key]: value })
   const active = filtersActive(filters)
@@ -85,6 +89,24 @@ export function FilterBar({ filters, onChange, vendors, resultCount, lookupId, o
           </select>
         </label>
 
+        <label className="field">
+          <span>Severity</span>
+          <select value={filters.minSeverity} disabled={!hasCvss} onChange={(e) => set('minSeverity', e.target.value as MinSeverity)}>
+            <option value="any">{hasCvss ? 'Any severity' : cvssStatus === 'error' ? 'Scores unavailable' : 'Loading scores'}</option>
+            <option value="critical">Critical only</option>
+            <option value="high">High and above</option>
+            <option value="medium">Medium and above</option>
+          </select>
+        </label>
+
+        <label className="field">
+          <span>Order</span>
+          <select value={filters.sort} disabled={!hasCvss} onChange={(e) => set('sort', e.target.value as SortOrder)}>
+            <option value="urgency">By CISA dates</option>
+            <option value="severity">By CVSS score</option>
+          </select>
+        </label>
+
         <label className="check">
           <input type="checkbox" checked={filters.ransomwareOnly} onChange={(e) => set('ransomwareOnly', e.target.checked)} />
           <span>Ransomware use</span>
@@ -114,7 +136,8 @@ export function FilterBar({ filters, onChange, vendors, resultCount, lookupId, o
                 type="button"
                 className="link-button"
                 onClick={() => {
-                  onChange(DEFAULT_FILTERS)
+                  // Order is a view setting, not a filter: it survives a clear.
+                  onChange({ ...DEFAULT_FILTERS, sort: filters.sort })
                   document.getElementById(`${id}-q`)?.focus()
                 }}
               >

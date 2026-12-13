@@ -352,7 +352,7 @@ A 32px square icon button in the register row: transparent, Ink 3 bookmark outli
 Wordmark: 22px flare in Chart Magenta with a Land centre, then Patchlight at `--t2` 650. Nav links: 36px, 0 12px, 4px radius, `--t0` 500 Ink 2; hover Land 2 and Ink; current page Deep Water and Ink (Water at night). The Watchlist link carries a 700 tabular count 6px to its right.
 
 ### Badges
-22px chips with 1px line borders, 3px radius, 0 7px, 12px 600, no wrap, default cursor. KEV: Magenta wash, Magenta Ink text, Chart Magenta line. Due: amber trio. Ransomware: red trio. Following (watch): green trio. Neutral: Water ground, Rule border, Ink 2.
+22px chips with 1px line borders, 3px radius, 0 7px, 12px 600, no wrap, default cursor. KEV: Magenta wash, Magenta Ink text, Chart Magenta line. Due: amber trio. Ransomware: red trio. Following (watch): green trio. Neutral: Water ground, Rule border, Ink 2. Severity (CVSS): an ink scale, so it reads without colour and leaves the sector colours to due, ransomware and watchlist. Critical: Ink fill, Ink line, Deep Water text. High: Deep Water ground, Ink line, Ink text. Medium: Deep Water ground, Rule Strong line, Ink 2. Low: Deep Water ground, Rule line, Ink 3. The score precedes the rating as a tabular figure in the register face.
 
 ### Chips (follow)
 Pill (999px) in the green trio, 3px 5px 3px 12px, `--t-1` 500, with a 24px round transparent remove button that turns Deep Water on hover.
@@ -384,7 +384,7 @@ A white panel of `li` rows separated by Rule hairlines. Columns: mono id, title 
 - **Don't** put magenta behind a button, link, nav item or pin; the build fills none of them with it.
 - **Don't** introduce a stray grey, pure black, a second accent, or a glow; the night theme is ECDIS night (#0b1521 water, #131f2d panels, #e4ecf4 ink), not an inverted palette.
 - **Don't** add a second type family or any uppercase, letter-spaced label; the register sets everything in sentence case at normal tracking.
-- **Don't** box the CVSS score; it is a 44px register figure beside its meta, coloured only by severity (red Critical, amber High).
+- **Don't** box the detail page's CVSS score; it is a 44px register figure beside its meta, coloured only by severity (red Critical, amber High). The row badge is the one boxed score, and it uses the ink scale, never the sector colours.
 - **Don't** add shadows beyond `--shadow` and the inset ink outline on the current-week column, or hard offset shadows anywhere.
 - **Don't** render groups as a card grid; the queue is one column of registers with the placing rule printed in every row.
 - **Don't** let animation run under `prefers-reduced-motion: reduce`; the global rule cancels every animation and transition.

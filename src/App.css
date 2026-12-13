@@ -448,6 +448,17 @@
   opacity: 0.65;
 }
 
+.field select:disabled {
+  color: var(--ink-3);
+  background-color: var(--water);
+  border-color: var(--rule);
+  cursor: not-allowed;
+}
+
+.field:has(select:disabled) > span {
+  opacity: 0.65;
+}
+
 .check-hint {
   color: var(--ink-3);
 }
@@ -718,7 +729,7 @@ a.row-id:hover {
 .row-why::before {
   content: '';
   flex: none;
-  width: 14px;
+  width: 7px;
   height: 1px;
   background: var(--rule-strong);
   transform: translateY(-4px);
@@ -781,6 +792,7 @@ a.row-id:hover {
 .badge {
   display: inline-flex;
   align-items: center;
+  gap: 4px; /* flex items: the space between a score and its rating would otherwise collapse */
   height: 22px;
   padding: 0 7px;
   border-radius: 3px;
@@ -820,6 +832,36 @@ a.row-id:hover {
   color: var(--ink-2);
   background: var(--water);
   border-color: var(--rule);
+}
+
+/* CVSS severity: an ink scale, so it reads without colour and leaves the sector colours to due, ransomware and watchlist. */
+.badge-critical {
+  color: var(--water-deep);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.badge-high {
+  color: var(--ink);
+  background: var(--water-deep);
+  border-color: var(--ink);
+}
+
+.badge-medium {
+  color: var(--ink-2);
+  background: var(--water-deep);
+  border-color: var(--rule-strong);
+}
+
+.badge-low {
+  color: var(--ink-3);
+  background: var(--water-deep);
+  border-color: var(--rule);
+}
+
+.badge-score {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Loading, empty and error states --------------------------------------------------------- */
@@ -1001,7 +1043,7 @@ a.row-id:hover {
 
 .reason {
   position: relative;
-  padding-left: 20px;
+  padding-left: 14px;
   line-height: 1.45;
 }
 
@@ -1010,7 +1052,7 @@ a.row-id:hover {
   position: absolute;
   left: 0;
   top: 0.6em;
-  width: 10px;
+  width: 6px;
   height: 2px;
   background: var(--rule-strong);
 }

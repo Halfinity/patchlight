@@ -75,6 +75,15 @@ export interface EpssScore {
   date: string
 }
 
+/** A CVSS base score as published by NVD (its own metric first, then the CNA's; newest version first). */
+export interface CvssSummary {
+  version: string
+  baseScore: number
+  baseSeverity: string
+  vectorString: string
+  source: string
+}
+
 /** Enrichment for one CVE from NVD (preferred) or the CVE.org record (fallback). */
 export interface CveDetails {
   cveId: string
@@ -83,13 +92,7 @@ export interface CveDetails {
   description: string | null
   published: string | null
   lastModified: string | null
-  cvss: {
-    version: string
-    baseScore: number
-    baseSeverity: string
-    vectorString: string
-    source: string
-  } | null
+  cvss: CvssSummary | null
   cwes: string[]
   references: { url: string; source: string; tags: string[] }[]
   /** KEV fields as mirrored by NVD, useful for CVEs that are not in the local catalog. */

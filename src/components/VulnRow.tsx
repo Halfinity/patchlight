@@ -1,6 +1,7 @@
-import type { EpssScore, TriagedItem } from '../types'
+import type { CvssSummary, EpssScore, TriagedItem } from '../types'
 import { hrefFor } from '../hooks/useHashRoute'
 import { productLabel } from '../lib/triage'
+import { SEVERITY_LABEL, scorerName, severityOf } from '../lib/severity'
 import { Badge } from './Badge'
 
 interface Props {
@@ -8,15 +9,18 @@ interface Props {
   pinned: boolean
   onTogglePin: (id: string) => void
   epss?: EpssScore
+  /** CVSS base score from the daily NVD table. */
+  cvss?: CvssSummary
   /** Added to the catalog since the reader's previous visit. */
   isNew?: boolean
 }
 
-export function VulnRow({ item, pinned, onTogglePin, epss, isNew = false }: Props) {
+export function VulnRow({ item, pinned, onTogglePin, epss, cvss, isNew = false }: Props) {
   const { entry } = item
   const primary = item.reasons.find((r) => r.weight === 'primary') ?? item.reasons[0]
   const ransomware = entry.knownRansomwareCampaignUse === 'Known'
   const dueSoon = item.bucket === 'patch-now' && item.dueInDays >= 0
+  const sev = severityOf(cvss)
 
   return (
     <li className={`row row-${item.bucket}${isNew ? ' row-new' : ''}`}>
@@ -32,6 +36,12 @@ export function VulnRow({ item, pinned, onTogglePin, epss, isNew = false }: Prop
         {primary && <p className="row-why">{primary.text}</p>}
       </div>
       <div className="row-side">
+        {cvss && sev !== 'none' && (
+          <Badge tone={sev} title={`CVSS ${cvss.version} base score ${cvss.baseScore.toFixed(1)}, scored by ${scorerName(cvss.source)}, via NVD`}>
+            <span className="badge-score">{cvss.baseScore.toFixed(1)}</span> {SEVERITY_LABEL[sev]}
+            <span className="visually-hidden">, CVSS {cvss.version} base score</span>
+          </Badge>
+        )}
         <Badge tone="kev" title="Listed in the CISA Known Exploited Vulnerabilities catalog">
           CISA KEV
         </Badge>
