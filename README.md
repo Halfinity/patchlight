@@ -152,7 +152,15 @@ Or deploy straight from this machine without Git:
 npm run build; npx wrangler pages deploy dist --project-name patchlight
 ```
 
-### Any other static host (GitHub Pages, Netlify, Vercel, S3)
+### GitHub Pages (included workflow)
+
+`.github/workflows/deploy-pages.yml` builds the site with `BASE_PATH=/<repo>/` and publishes it to
+`https://<owner>.github.io/<repo>/` on every push to `main`, after each daily snapshot refresh, and by hand.
+Enable it once under Settings, Pages, with "GitHub Actions" as the source (on a free plan this needs a public
+repository). There is no live cisa.gov proxy on GitHub Pages: the app reads the committed snapshot, at most a day
+old, and the Cloudflare `_headers` file (CSP, cache control) is not applied.
+
+### Any other static host (Netlify, Vercel, S3)
 
 Build with `npm run build` and publish the `dist` folder. The app skips the proxy and uses the committed snapshot.
 

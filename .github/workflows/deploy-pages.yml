@@ -1,0 +1,57 @@
+name: Deploy to GitHub Pages
+
+# Builds the site and publishes it as a GitHub Pages project site (https://<owner>.github.io/<repo>/).
+# Runs on every push to main, after the daily snapshot refresh (a commit made with GITHUB_TOKEN does not
+# trigger a push event, so the refresh workflow is chained explicitly), and by hand.
+# GitHub Pages has no server-side functions: the live cisa.gov proxy is absent and the app reads the
+# committed snapshot, which the refresh workflow keeps a day old at most. The Cloudflare `_headers` file
+# (CSP and cache control) is not applied by GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Refresh KEV snapshot']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (pinned by commit SHA; GitHub API, 2026-12-12)
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 (pinned by commit SHA; GitHub API, 2026-12-12)
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          # Project sites live under /<repo>/; vite.config.ts reads this.
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0 (pinned by commit SHA; GitHub API, 2026-12-13)
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0 (pinned by commit SHA; GitHub API, 2026-12-13)
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1 (pinned by commit SHA; GitHub API, 2026-12-13)

@@ -28,5 +28,7 @@ function fontLicences(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves a project site under /<repo>/; the deploy workflow sets BASE_PATH. Cloudflare and local builds use /.
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), fontLicences()],
 })
