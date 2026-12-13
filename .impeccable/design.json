@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T00:00:00Z",
+  "title": "Design System: Patchlight",
+  "extensions": {
+    "colorMeta": {
+      "light": {
+        "role": "primary",
+        "displayName": "Chart Magenta",
+        "canonical": "#c2127a",
+        "dark": "#ff7cc8",
+        "rampSource": "project values at both ends (light-wash, light-ink, light, dark light, dark light-ink, dark light-wash); two OKLCH-synthesized middle steps",
+        "tonalRamp": ["#3a1430", "#5e0f3f", "#8c0d58", "#c2127a", "#e04aa0", "#ff7cc8", "#ffa6da", "#fbe4f1"]
+      },
+      "due": {
+        "role": "secondary",
+        "displayName": "Due Amber",
+        "canonical": "#7a4b00",
+        "dark": "#f2c15e",
+        "rampSource": "six project values (light and dark trios); two OKLCH-synthesized middle steps",
+        "tonalRamp": ["#332508", "#5a3a05", "#7a4b00", "#8a6a1f", "#b8842a", "#e3b24a", "#f2c15e", "#fbeed0"]
+      },
+      "ransom": {
+        "role": "secondary",
+        "displayName": "Ransom Red",
+        "canonical": "#a8231b",
+        "dark": "#ff8f86",
+        "rampSource": "six project values (light and dark trios); two OKLCH-synthesized middle steps",
+        "tonalRamp": ["#3b1612", "#62241d", "#8a3a33", "#a8231b", "#d0554b", "#e58a83", "#ff8f86", "#fbe3e0"]
+      },
+      "follow": {
+        "role": "secondary",
+        "displayName": "Sector Green",
+        "canonical": "#1a6b45",
+        "dark": "#8fd6b1",
+        "rampSource": "six project values (light and dark trios); two OKLCH-synthesized middle steps",
+        "tonalRamp": ["#0f2c1f", "#154a32", "#1a6b45", "#2f6b4d", "#4f9a74", "#7cc39d", "#8fd6b1", "#ddf1e6"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#0f2238",
+        "dark": "#e4ecf4",
+        "rampSource": "all eight steps are project values (ink, ink-2, ink-3, dark ink-3, dark ink-2, rule-strong, rule, dark ink)",
+        "tonalRamp": ["#0f2238", "#44586c", "#55687a", "#8d9fb1", "#a8b8c8", "#a9bccb", "#c9d6e0", "#e4ecf4"]
+      },
+      "water": {
+        "role": "neutral",
+        "displayName": "Shallow Water",
+        "canonical": "#e0eaf1",
+        "dark": "#0b1521",
+        "rampSource": "all eight steps are project values (dark water, dark water-deep, dark water-shoal, dark rule, dark rule-strong, water-shoal, water, water-deep)",
+        "tonalRamp": ["#0b1521", "#131f2d", "#1e3042", "#263546", "#3a4c60", "#c3d6e3", "#e0eaf1", "#ffffff"]
+      },
+      "land": {
+        "role": "neutral",
+        "displayName": "Buff Land",
+        "canonical": "#efe5cc",
+        "dark": "#242d3c",
+        "rampSource": "project values at both ends (dark land, dark land-2, land-2, land); four OKLCH-synthesized middle steps",
+        "tonalRamp": ["#242d3c", "#303b4c", "#5a4f33", "#857548", "#ad9a63", "#cdbd8d", "#e6d9b8", "#efe5cc"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "The status sentence, the queue's one h1; count in Chart Magenta at 750." },
+      "figure": { "displayName": "Figure", "purpose": "The CVSS base score, set as a register figure beside its meta." },
+      "title": { "displayName": "Title", "purpose": "Page titles and the detail title; width axis 90%." },
+      "register-heading": { "displayName": "Register heading", "purpose": "Group titles led by the light-characteristic glyph; width axis 88%." },
+      "panel-title": { "displayName": "Panel title", "purpose": "Panel headings over a 1px rule; width axis 90%." },
+      "wordmark": { "displayName": "Wordmark", "purpose": "Patchlight beside its magenta flare on the land band." },
+      "body": { "displayName": "Body", "purpose": "Text, controls, the search field; tabular numerals document-wide." },
+      "row-title": { "displayName": "Row title", "purpose": "The vulnerability name in a register row." },
+      "label": { "displayName": "Label", "purpose": "Ledes, captions, filter labels, buttons, footer." },
+      "badge": { "displayName": "Badge", "purpose": "Badges; also the EPSS figure, reason source and link host at 12px." },
+      "mono-id": { "displayName": "Mono id", "purpose": "The CVE id column and detail id." },
+      "kbd": { "displayName": "Kbd", "purpose": "Keyboard hints (the / search hint, About page tip)." }
+    },
+    "typeScale": {
+      "ratio": 1.2,
+      "steps": { "--t-1": "0.8125rem", "--t0": "0.9375rem", "--t1": "1.0625rem", "--t2": "1.25rem", "--t3": "1.5rem", "--t4": "1.875rem", "--t5": "2.25rem", "--t6": "2.75rem" },
+      "under720": { "--t4": "1.5rem", "--t5": "1.75rem", "--t6": "1.875rem" },
+      "note": "--t5 is defined in the scale but no rule uses it."
+    },
+    "darkTheme": {
+      "selector": ":root[data-theme='dark'], and :root[data-theme='auto'] under prefers-color-scheme: dark",
+      "character": "ECDIS night: deep navy water, panels one shade lighter than the ground, dim ink, brighter magenta",
+      "tokens": {
+        "--water": "#0b1521", "--water-deep": "#131f2d", "--water-shoal": "#1e3042", "--graticule": "rgba(228, 236, 244, 0.045)",
+        "--land": "#242d3c", "--land-2": "#303b4c", "--ink": "#e4ecf4", "--ink-2": "#a8b8c8", "--ink-3": "#8d9fb1",
+        "--rule": "#263546", "--rule-strong": "#3a4c60", "--coast": "#8d9fb1",
+        "--light": "#ff7cc8", "--light-wash": "#3a1430", "--light-ink": "#ffa6da",
+        "--due": "#f2c15e", "--due-wash": "#332508", "--due-line": "#8a6a1f",
+        "--ransom": "#ff8f86", "--ransom-wash": "#3b1612", "--ransom-line": "#8a3a33",
+        "--follow": "#8fd6b1", "--follow-wash": "#0f2c1f", "--follow-line": "#2f6b4d",
+        "--focus": "#ffffff", "--selection": "#3a1430", "--lc-base": "0.4",
+        "--shadow": "0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.8)"
+      },
+      "metaThemeColor": { "light": "#efe5cc", "dark": "#242d3c", "manifestBackground": "#e0eaf1" }
+    },
+    "shadows": [
+      { "name": "shadow", "value": "0 1px 2px rgba(15, 34, 56, 0.08), 0 8px 24px -16px rgba(15, 34, 56, 0.28)", "purpose": "Panels, the filters toolbar and the register lifting from the water. Night: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -16px rgba(0,0,0,0.8)." },
+      { "name": "current-week-outline", "value": "inset 0 0 0 1px var(--ink)", "purpose": "Closes the hatched current-week column in the activity figure; an inset stroke, not a drop." }
+    ],
+    "motion": [
+      { "name": "lc-quick", "value": "1.2s steps(1, end) infinite; opacity 1 at 0-49%, 0 at 50-100%", "purpose": "Patch now light characteristic, Q (quick flashing)." },
+      { "name": "lc-group", "value": "10s steps(1, end) infinite; lit 0-9%, dark 10-19%, lit 20-29%, dark 30-100%", "purpose": "Watch light characteristic, Fl(2) 10s." },
+      { "name": "lc-fixed", "value": "none; lit layer opacity 1", "purpose": "Context light characteristic, F (fixed)." },
+      { "name": "shimmer", "value": "1.4s linear infinite; background-position 200% 0 to -200% 0 over a Deep Water / Water gradient", "purpose": "Loading skeletons." },
+      { "name": "control-ease", "value": "background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out", "purpose": ".btn hover and on-state changes." },
+      { "name": "copied-hold", "value": "2200ms", "purpose": "How long a CopyButton shows its copied label before reverting." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important } }", "purpose": "Lights hold lit, skeletons stand still, controls change instantly." }
+    ],
+    "breakpoints": [
+      { "name": "register-collapse", "value": "980px", "query": "max-width", "effect": "Row grid becomes minmax(0,1fr) 36px; id and pin on line one, title and badges full width." },
+      { "name": "stack", "value": "860px", "query": "max-width", "effect": "Detail grid and overview grid become one column." },
+      { "name": "phone", "value": "720px", "query": "max-width", "effect": "--gutter 16px; --t6 1.875rem, --t5 1.75rem, --t4 1.5rem; top bar wraps with nav on its own line; group heads, share rows and facts stack; panel padding 16px; the / keyboard hint is hidden." },
+      { "name": "coarse-pointer", "value": "pointer: coarse", "query": "media", "effect": "Hides the / keyboard hint in the search field." }
+    ],
+    "layout": {
+      "content": "min(1180px, 100% - 80px)",
+      "gutter": "40px (16px under 720px)",
+      "measure": "68ch",
+      "headlineMeasure": "26ch",
+      "graticule": "two 1px linear-gradients of --graticule every 160px",
+      "topbar": "min-height 60px, 2px --coast bottom border, 8px --water-shoal strip, 28px water below (20px phone)",
+      "rowGrid": "158px minmax(0,1fr) auto 36px; gap 6px 18px; padding 13px 14px 13px 16px",
+      "overviewGrid": "minmax(0,1fr) 300px; gap 20px 40px; align-items end",
+      "detailGrid": "minmax(0,5fr) minmax(0,7fr); gap 18px",
+      "registerGap": "40px"
+    }
+  },
+  "components": [
+    {
+      "name": "Light characteristic",
+      "kind": "custom",
+      "refersTo": "register-heading",
+      "description": "The signature move: a 56x14 rhythm glyph beside each group title. Q quick-flashing for Patch now, Fl(2) 10s for Watch, F fixed for Context; still under reduced motion.",
+      "html": "<div class=\"ds-lc-row\"><svg class=\"ds-lc ds-lc-quick\" viewBox=\"0 0 56 14\" width=\"56\" height=\"14\" aria-hidden=\"true\"><rect class=\"ds-lc-base\" x=\"0\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"8\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"16\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"24\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"32\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"40\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"48\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"0\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"8\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"16\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"24\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"32\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"40\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"48\" y=\"4\" width=\"6\" height=\"6\" rx=\"1\"/></svg><span class=\"ds-group-title\">Patch now <span class=\"ds-group-count ds-group-count-lit\">12</span></span></div><div class=\"ds-lc-row\"><svg class=\"ds-lc ds-lc-group\" viewBox=\"0 0 56 14\" width=\"56\" height=\"14\" aria-hidden=\"true\"><rect class=\"ds-lc-base\" x=\"0\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"10\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"36\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-base\" x=\"46\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"0\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"10\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"36\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"46\" y=\"4\" width=\"8\" height=\"6\" rx=\"1\"/></svg><span class=\"ds-group-title\">Watch <span class=\"ds-group-count\">41</span></span></div><div class=\"ds-lc-row\"><svg class=\"ds-lc ds-lc-fixed\" viewBox=\"0 0 56 14\" width=\"56\" height=\"14\" aria-hidden=\"true\"><rect class=\"ds-lc-base\" x=\"0\" y=\"4\" width=\"56\" height=\"6\" rx=\"1\"/><rect class=\"ds-lc-lit\" x=\"0\" y=\"4\" width=\"56\" height=\"6\" rx=\"1\"/></svg><span class=\"ds-group-title\">Context <span class=\"ds-group-count\">1,773</span></span></div>",
+      "css": ".ds-lc-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; color: var(--ink, #0f2238); } .ds-lc { display: block; flex: none; width: 56px; height: 14px; color: var(--light, #c2127a); overflow: visible; } .ds-lc-base { fill: currentColor; opacity: var(--lc-base, 0.3); } .ds-lc-lit { fill: currentColor; } .ds-lc-fixed .ds-lc-lit { opacity: 1; } .ds-lc-quick .ds-lc-lit { animation: ds-lc-quick 1.2s steps(1, end) infinite; } .ds-lc-group .ds-lc-lit { animation: ds-lc-group 10s steps(1, end) infinite; } @keyframes ds-lc-quick { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } } @keyframes ds-lc-group { 0%, 9% { opacity: 1; } 10%, 19% { opacity: 0; } 20%, 29% { opacity: 1; } 30%, 100% { opacity: 0; } } .ds-group-title { font-weight: 650; font-stretch: 88%; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 14px; } .ds-group-count { font-stretch: 100%; font-size: 1.0625rem; font-weight: 500; color: var(--ink-2, #44586c); font-variant-numeric: tabular-nums; } .ds-group-count-lit { color: var(--light, #c2127a); font-weight: 700; } @media (prefers-reduced-motion: reduce) { .ds-lc-lit { animation: none !important; } }"
+    },
+    {
+      "name": "Extent bar",
+      "kind": "custom",
+      "refersTo": "extent-button",
+      "description": "The three groups drawn to scale: legend buttons that scope the queue, over a 12px bar with Patch now magenta, Watch ink, Context hatched.",
+      "html": "<div class=\"ds-extent\"><div class=\"ds-extent-legend\"><button type=\"button\" class=\"ds-extent-btn\" aria-pressed=\"true\"><span class=\"ds-extent-swatch ds-extent-swatch-patch-now\"></span>Patch now <strong>12</strong></button><button type=\"button\" class=\"ds-extent-btn\" aria-pressed=\"false\"><span class=\"ds-extent-swatch ds-extent-swatch-watch\"></span>Watch <strong>41</strong></button><button type=\"button\" class=\"ds-extent-btn\" aria-pressed=\"false\"><span class=\"ds-extent-swatch\"></span>Context <strong>1,773</strong></button></div><div class=\"ds-extent-bar\" role=\"img\" aria-label=\"Of 1,826 entries: Patch now 12, Watch 41, Context 1,773\"><span class=\"ds-extent-seg ds-extent-seg-patch-now\" style=\"flex-grow: 12\"></span><span class=\"ds-extent-seg ds-extent-seg-watch\" style=\"flex-grow: 41\"></span><span class=\"ds-extent-seg\" style=\"flex-grow: 1773\"></span></div></div>",
+      "css": ".ds-extent { font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; } .ds-extent-legend { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; } .ds-extent-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px 0 10px; border: 1px solid var(--rule-strong, #a9bccb); border-radius: 4px; background: var(--water-deep, #ffffff); color: var(--ink-2, #44586c); font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; } .ds-extent-btn:hover { color: var(--ink, #0f2238); border-color: var(--ink-3, #55687a); } .ds-extent-btn:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-extent-btn:active, .ds-extent-btn[aria-pressed='true'] { background: var(--ink, #0f2238); border-color: var(--ink, #0f2238); color: var(--water-deep, #ffffff); } .ds-extent-btn strong { font-weight: 700; } .ds-extent-swatch { width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--rule-strong, #a9bccb); background: repeating-linear-gradient(135deg, var(--rule-strong, #a9bccb) 0 1px, transparent 1px 3.5px); } .ds-extent-swatch-patch-now { border-color: transparent; background: var(--light, #c2127a); } .ds-extent-swatch-watch { border-color: transparent; background: var(--ink, #0f2238); } .ds-extent-btn[aria-pressed='true'] .ds-extent-swatch-watch { background: var(--water-deep, #ffffff); } .ds-extent-bar { display: flex; height: 12px; border: 1px solid var(--rule-strong, #a9bccb); border-radius: 2px; overflow: hidden; gap: 2px; } .ds-extent-seg { min-width: 4px; background: repeating-linear-gradient(135deg, var(--rule-strong, #a9bccb) 0 1.5px, transparent 1.5px 5px); } .ds-extent-seg-patch-now { background: var(--light, #c2127a); } .ds-extent-seg-watch { background: var(--ink, #0f2238); }"
+    },
+    {
+      "name": "Activity columns",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Additions per week for twelve weeks as plain ink columns on a baseline; the current week is an ink hatch with an inset outline and the ransomware share stacks inside in Ransom line.",
+      "html": "<figure class=\"ds-activity\"><figcaption class=\"ds-activity-caption\"><span><strong>84</strong> added in the last 12 weeks, <strong>6</strong> this week</span><span class=\"ds-activity-key\"><span class=\"ds-activity-key-swatch\"></span> ransomware use known</span></figcaption><div class=\"ds-activity-bars\" role=\"img\" aria-label=\"Additions per week\"><div class=\"ds-activity-col\"><div class=\"ds-activity-bar\" style=\"height:40%\"></div></div><div class=\"ds-activity-col\"><div class=\"ds-activity-bar\" style=\"height:70%\"><div class=\"ds-activity-bar-ransom\" style=\"height:30%\"></div></div></div><div class=\"ds-activity-col\"><div class=\"ds-activity-bar\" style=\"height:55%\"></div></div><div class=\"ds-activity-col\"><div class=\"ds-activity-bar\" style=\"height:100%\"><div class=\"ds-activity-bar-ransom\" style=\"height:20%\"></div></div></div><div class=\"ds-activity-col\"><div class=\"ds-activity-bar\" style=\"height:30%\"></div></div><div class=\"ds-activity-col\"><div class=\"ds-activity-bar\" style=\"height:60%\"></div></div></div></figure>",
+      "css": ".ds-activity { margin: 0; width: 300px; font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; } .ds-activity-caption { display: flex; justify-content: space-between; gap: 12px; font-size: 0.8125rem; color: var(--ink-2, #44586c); margin-bottom: 8px; } .ds-activity-caption strong { color: var(--ink, #0f2238); font-weight: 650; } .ds-activity-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; } .ds-activity-key-swatch { width: 10px; height: 10px; background: var(--ransom-line, #e58a83); border: 1px solid var(--ransom, #a8231b); } .ds-activity-bars { display: flex; align-items: flex-end; gap: 3px; height: 44px; padding-bottom: 1px; border-bottom: 1px solid var(--rule-strong, #a9bccb); } .ds-activity-col { flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; } .ds-activity-bar { width: 100%; min-height: 2px; background: var(--ink, #0f2238); position: relative; } .ds-activity-col:last-child .ds-activity-bar { background: repeating-linear-gradient(135deg, var(--ink, #0f2238) 0 1.5px, transparent 1.5px 5px); box-shadow: inset 0 0 0 1px var(--ink, #0f2238); } .ds-activity-bar-ransom { position: absolute; left: 0; right: 0; bottom: 0; background: var(--ransom-line, #e58a83); }"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "The bordered white control; hover darkens the border to ink.",
+      "html": "<button type=\"button\" class=\"ds-btn\">Try again</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 4px; border: 1px solid var(--rule-strong, #a9bccb); background: var(--water-deep, #ffffff); color: var(--ink, #0f2238); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 0.8125rem; cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out; } .ds-btn:hover { border-color: var(--ink, #0f2238); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-btn:active { border-color: var(--ink, #0f2238); }"
+    },
+    {
+      "name": "Button, on",
+      "kind": "button",
+      "refersTo": "button-on",
+      "description": "The active state of Pin and Follow on the detail page and Accept on a shared watchlist: filled ink, unchanged on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-on\" aria-pressed=\"true\">Pinned</button>",
+      "css": ".ds-btn-on { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 4px; border: 1px solid var(--ink, #0f2238); background: var(--ink, #0f2238); color: var(--water-deep, #ffffff); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 0.8125rem; cursor: pointer; } .ds-btn-on:hover { background: var(--ink, #0f2238); border-color: var(--ink, #0f2238); } .ds-btn-on:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-btn-on:active { background: var(--ink, #0f2238); }"
+    },
+    {
+      "name": "Button, quiet",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A text button underlined in Rule Strong; the underline turns current colour on hover. Copy as text, Show more, Hide.",
+      "html": "<button type=\"button\" class=\"ds-btn-quiet\">Copy as text</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 4px; border: 1px solid transparent; background: transparent; color: var(--ink, #0f2238); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 0.8125rem; text-decoration: underline; text-decoration-color: var(--rule-strong, #a9bccb); text-underline-offset: 0.18em; cursor: pointer; transition: color 150ms ease-out; } .ds-btn-quiet:hover { text-decoration-color: currentColor; } .ds-btn-quiet:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-btn-quiet:active { text-decoration-color: currentColor; }"
+    },
+    {
+      "name": "Button, danger",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "The red-trio button for Clear watchlist and recovery after a crash.",
+      "html": "<button type=\"button\" class=\"ds-btn-danger\">Clear watchlist</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: 4px; border: 1px solid var(--ransom-line, #e58a83); background: var(--ransom-wash, #fbe3e0); color: var(--ransom, #a8231b); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; font-size: 0.8125rem; cursor: pointer; } .ds-btn-danger:hover { border-color: var(--ransom-line, #e58a83); } .ds-btn-danger:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-btn-danger:active { border-color: var(--ransom-line, #e58a83); }"
+    },
+    {
+      "name": "Search input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "The toolbar's primary action: a 40px white field with an inline Ink 3 magnifier and a flat mono / hint that hides on focus, under 720px and on coarse pointers.",
+      "html": "<div class=\"ds-search-wrap\"><input type=\"search\" class=\"ds-search\" placeholder=\"Search by CVE id, vendor, product or keyword\" aria-label=\"Search the catalog\"><kbd class=\"ds-kbd ds-search-kbd\" aria-hidden=\"true\">/</kbd></div>",
+      "css": ".ds-search-wrap { position: relative; display: flex; } .ds-search { appearance: none; -webkit-appearance: none; flex: 1 1 320px; min-height: 40px; padding: 7px 12px 7px 38px; background-color: var(--water-deep, #ffffff); background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><circle cx='7' cy='7' r='4.5' fill='none' stroke='%2355687a' stroke-width='1.6'/><path d='M10.5 10.5L14 14' stroke='%2355687a' stroke-width='1.6' stroke-linecap='round'/></svg>\"); background-repeat: no-repeat; background-position: 12px center; border: 1px solid var(--rule-strong, #a9bccb); border-radius: 4px; color: var(--ink, #0f2238); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9375rem; } .ds-search::placeholder { color: var(--ink-3, #55687a); } .ds-search:hover { border-color: var(--ink-3, #55687a); } .ds-search:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 0; border-color: var(--ink, #0f2238); } .ds-kbd { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 11px; line-height: 1; padding: 3px 6px; border: 1px solid var(--rule-strong, #a9bccb); border-radius: 3px; color: var(--ink-3, #55687a); background: var(--water-deep, #ffffff); } .ds-search-kbd { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; } .ds-search:focus ~ .ds-search-kbd, .ds-search:not(:placeholder-shown) ~ .ds-search-kbd { display: none; } @media (pointer: coarse), (max-width: 720px) { .ds-search-kbd { display: none; } }"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "A filter select on the same material as the search, with an Ink 3 chevron drawn inline.",
+      "html": "<label class=\"ds-field\"><span>Group</span><select class=\"ds-select\"><option>All groups</option><option>Patch now</option><option>Watch</option><option>Context</option></select></label>",
+      "css": ".ds-field { display: inline-flex; align-items: center; gap: 8px; font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 0.8125rem; color: var(--ink-2, #44586c); } .ds-select { appearance: none; -webkit-appearance: none; min-height: 34px; max-width: 220px; padding: 5px 32px 5px 12px; background-color: var(--water-deep, #ffffff); background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%2355687a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>\"); background-repeat: no-repeat; background-position: right 10px center; border: 1px solid var(--rule-strong, #a9bccb); border-radius: 4px; color: var(--ink, #0f2238); font: inherit; font-size: 0.8125rem; } .ds-select:hover { border-color: var(--ink-3, #55687a); } .ds-select:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 0; border-color: var(--ink, #0f2238); }"
+    },
+    {
+      "name": "Land band navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The buff land band with the magenta flare wordmark, nav links and the coastline rule, then the shoal strip.",
+      "html": "<header class=\"ds-topbar\"><div class=\"ds-topbar-inner\"><a class=\"ds-wordmark\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><path d=\"M11 1.5c3.2 5.1 5.4 8.3 5.4 11.4a5.4 5.4 0 0 1-10.8 0c0-3.1 2.2-6.3 5.4-11.4z\" fill=\"var(--light, #c2127a)\"/><circle cx=\"11\" cy=\"13\" r=\"2.1\" fill=\"var(--land, #efe5cc)\"/></svg>Patchlight</a><nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\">Queue</a><a href=\"#\">Watchlist<span class=\"ds-nav-count\">3</span></a><a href=\"#\">About the data</a></nav></div></header><div class=\"ds-shoal\" aria-hidden=\"true\"></div>",
+      "css": ".ds-topbar { background: var(--land, #efe5cc); border-bottom: 2px solid var(--coast, #0f2238); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; } .ds-topbar-inner { display: flex; align-items: center; gap: 28px; min-height: 60px; padding: 8px 16px; } .ds-wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 650; font-size: 1.25rem; letter-spacing: -0.015em; color: var(--ink, #0f2238); text-decoration: none; } .ds-wordmark svg { display: block; } .ds-nav { display: flex; gap: 2px; margin-left: auto; } .ds-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 4px; color: var(--ink-2, #44586c); text-decoration: none; font-weight: 500; font-size: 0.9375rem; } .ds-nav a:hover { color: var(--ink, #0f2238); background: var(--land-2, #e6d9b8); } .ds-nav a:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-nav a:active, .ds-nav a[aria-current='page'] { color: var(--ink, #0f2238); background: var(--water-deep, #ffffff); } .ds-nav-count { margin-left: 6px; color: var(--ink, #0f2238); font-weight: 700; font-variant-numeric: tabular-nums; } .ds-shoal { height: 8px; background: var(--water-shoal, #c3d6e3); }"
+    },
+    {
+      "name": "Badges",
+      "kind": "chip",
+      "refersTo": "badge-kev",
+      "description": "22px state badges: KEV in the magenta trio, Due amber, Ransomware red, Following green, Neutral on water.",
+      "html": "<span class=\"ds-badge ds-badge-kev\">CISA KEV</span> <span class=\"ds-badge ds-badge-due\">Due in 9 days</span> <span class=\"ds-badge ds-badge-ransomware\">Ransomware</span> <span class=\"ds-badge ds-badge-watch\">Following</span> <span class=\"ds-badge ds-badge-neutral\">NVD</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 3px; border: 1px solid transparent; font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; cursor: default; } .ds-badge-kev { color: var(--light-ink, #8c0d58); background: var(--light-wash, #fbe4f1); border-color: var(--light, #c2127a); } .ds-badge-due { color: var(--due, #7a4b00); background: var(--due-wash, #fbeed0); border-color: var(--due-line, #e3b24a); } .ds-badge-ransomware { color: var(--ransom, #a8231b); background: var(--ransom-wash, #fbe3e0); border-color: var(--ransom-line, #e58a83); } .ds-badge-watch { color: var(--follow, #1a6b45); background: var(--follow-wash, #ddf1e6); border-color: var(--follow-line, #7cc39d); } .ds-badge-neutral { color: var(--ink-2, #44586c); background: var(--water, #e0eaf1); border-color: var(--rule, #c9d6e0); }"
+    },
+    {
+      "name": "Follow chip",
+      "kind": "chip",
+      "refersTo": "chip-follow",
+      "description": "The only pill in the system: a followed term in the green trio with a round remove button.",
+      "html": "<span class=\"ds-chip\">Fortinet<button type=\"button\" class=\"ds-chip-x\" aria-label=\"Stop following Fortinet\"><svg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M2 2l6 6M8 2l-6 6\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg></button></span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 5px 3px 12px; border-radius: 999px; border: 1px solid var(--follow-line, #7cc39d); background: var(--follow-wash, #ddf1e6); color: var(--follow, #1a6b45); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 0.8125rem; font-weight: 500; } .ds-chip-x { width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; } .ds-chip-x:hover { background: var(--water-deep, #ffffff); } .ds-chip-x:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-chip-x:active { background: var(--water-deep, #ffffff); }"
+    },
+    {
+      "name": "Register row",
+      "kind": "card",
+      "refersTo": "register-row",
+      "description": "One entry in the List of Lights: mono id, title, product, the placing rule with its dash, badges and EPSS, and the pin; a 2px ink change bar marks a row added since the last visit.",
+      "html": "<ol class=\"ds-rows\"><li class=\"ds-row ds-row-patch-now ds-row-new\"><span class=\"ds-row-id\"><span class=\"ds-row-new-mark\">New since your last visit: </span>CVE-2025-12345</span><div class=\"ds-row-main\"><a class=\"ds-row-title\" href=\"#\">Example Vendor Gateway Authentication Bypass Vulnerability</a><span class=\"ds-row-product\">Example Vendor, Gateway</span><p class=\"ds-row-why\">Added to KEV 3 days ago; CISA due date in 9 days.</p></div><div class=\"ds-row-side\"><span class=\"ds-badge ds-badge-kev\">CISA KEV</span><span class=\"ds-badge ds-badge-due\">Due in 9 days</span><span class=\"ds-row-epss\">EPSS 42%</span></div><button type=\"button\" class=\"ds-pin\" aria-pressed=\"false\" aria-label=\"Pin to your watchlist\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M4 2.5h8v11.5l-4-3-4 3z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/></svg></button></li></ol>",
+      "css": ".ds-rows { list-style: none; margin: 0; padding: 0; background: var(--water-deep, #ffffff); border: 1px solid var(--rule, #c9d6e0); border-radius: 4px; box-shadow: var(--shadow, 0 1px 2px rgba(15, 34, 56, 0.08), 0 8px 24px -16px rgba(15, 34, 56, 0.28)); font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 0.9375rem; line-height: 1.5; color: var(--ink, #0f2238); font-variant-numeric: tabular-nums; } .ds-row { display: grid; grid-template-columns: 158px minmax(0, 1fr) auto 36px; align-items: start; gap: 6px 18px; padding: 13px 14px 13px 16px; border-top: 1px solid var(--rule, #c9d6e0); } .ds-row:first-child { border-top: 0; } .ds-row-id { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 0.875rem; font-weight: 500; padding-top: 2px; overflow-wrap: anywhere; } .ds-row-new { position: relative; } .ds-row-new::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--ink, #0f2238); } .ds-row-new-mark { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .ds-row-main { min-width: 0; } .ds-row-title { display: block; color: var(--ink, #0f2238); text-decoration: none; font-weight: 550; line-height: 1.4; } .ds-row-title:hover { text-decoration: underline; text-decoration-color: var(--rule-strong, #a9bccb); } .ds-row-title:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-row-product { display: block; margin-top: 2px; color: var(--ink-2, #44586c); font-size: 0.8125rem; } .ds-row-why { margin: 6px 0 0; color: var(--ink-2, #44586c); font-size: 0.8125rem; display: flex; gap: 8px; align-items: baseline; } .ds-row-why::before { content: ''; flex: none; width: 14px; height: 1px; background: var(--rule-strong, #a9bccb); transform: translateY(-4px); } .ds-row-patch-now .ds-row-why { color: var(--ink, #0f2238); } .ds-row-patch-now .ds-row-why::before { background: var(--ink, #0f2238); } .ds-row-side { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: 340px; } .ds-row-epss { flex: none; font-size: 12px; color: var(--ink-3, #55687a); line-height: 22px; cursor: help; padding-left: 4px; } .ds-badge { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: 3px; border: 1px solid transparent; font-size: 12px; font-weight: 600; letter-spacing: 0.01em; white-space: nowrap; } .ds-badge-kev { color: var(--light-ink, #8c0d58); background: var(--light-wash, #fbe4f1); border-color: var(--light, #c2127a); } .ds-badge-due { color: var(--due, #7a4b00); background: var(--due-wash, #fbeed0); border-color: var(--due-line, #e3b24a); } .ds-pin { width: 32px; height: 32px; margin-top: -5px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 4px; background: transparent; color: var(--ink-3, #55687a); cursor: pointer; } .ds-pin:hover { color: var(--ink, #0f2238); border-color: var(--rule-strong, #a9bccb); } .ds-pin:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; } .ds-pin:active, .ds-pin[aria-pressed='true'] { color: var(--ink, #0f2238); } .ds-pin[aria-pressed='true'] svg path { fill: currentColor; }"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "Provenance and data notices: stale in the amber trio, sample and alert in the red, share in the green, with an inline small button.",
+      "html": "<div class=\"ds-notice ds-notice-stale\" role=\"status\"><p><strong>This copy of the catalog may be out of date.</strong> CISA usually publishes on weekdays.</p><button type=\"button\" class=\"ds-btn ds-btn-small\">Reload data</button></div><div class=\"ds-notice ds-notice-sample\" role=\"status\"><p><strong>You are looking at sample data.</strong> A small subset of real CISA KEV entries, not refreshed.</p><button type=\"button\" class=\"ds-btn ds-btn-small\">Reload data</button></div>",
+      "css": ".ds-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 12px 16px; border-radius: 4px; border: 1px solid var(--rule-strong, #a9bccb); background: var(--water-deep, #ffffff); margin: 0 0 20px; font-family: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif; font-size: 0.8125rem; line-height: 1.5; color: var(--ink, #0f2238); } .ds-notice p { flex: 1 1 360px; max-width: 68ch; margin: 0; } .ds-notice-sample { border-color: var(--ransom-line, #e58a83); background: var(--ransom-wash, #fbe3e0); } .ds-notice-stale { border-color: var(--due-line, #e3b24a); background: var(--due-wash, #fbeed0); } .ds-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border-radius: 4px; border: 1px solid var(--rule-strong, #a9bccb); background: var(--water-deep, #ffffff); color: var(--ink, #0f2238); font: inherit; font-weight: 500; font-size: 0.8125rem; cursor: pointer; transition: border-color 150ms ease-out; } .ds-btn-small { min-height: 32px; padding: 4px 12px; } .ds-btn:hover, .ds-btn:active { border-color: var(--ink, #0f2238); } .ds-btn:focus-visible { outline: 2px solid var(--focus, #0f2238); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The List of Lights",
+    "overview": "Patchlight is the printed register mariners use to read every lit beacon on a coast, set on the materials of the chart it accompanies. The page is water: a pale blue-grey ground ruled with a faint 160px graticule. The shell is land: a buff band across the top closed by a 2px ink coastline and an 8px strip of shallow water beneath it. Everything a reader works in sits on deep-water white panels with a 1px tinted rule and a single soft shadow. Text is navy ink in three depths. Chart magenta, the colour a chart uses for lights, is kept for what is lit: the light-characteristic glyph beside each group, the flare in the wordmark, the KEV mark, the headline count of lights burning, the count on the Patch now register, and the Patch now segment of the extent bar. Three sector colours carry state: amber for a remediation due date, red for ransomware use, green for the reader's own watchlist overlay.\n\nThe build refuses the dark SOC dashboard with neon glow and the SaaS card grid. There is one headline on the queue, the status sentence; everything below it is register, not cards. Figures are drawn the way a chart draws them: the three groups to scale in one bar with Context hatched like shallow water, additions per week as plain columns on a baseline. The night theme is an ECDIS-night rendition, not an inversion: deep navy water, dim ink, panels a shade lighter than the ground, and a brighter magenta so the lights still read.\n\nOne type family does all the lettering, Archivo Variable, with its width axis pulled to 88 to 90 percent on register headings the way chart lettering condenses; JetBrains Mono appears only where a string is an identifier a reader will copy. The scale is fixed rem at a 1.2 ratio and the whole page uses tabular numerals.",
+    "keyCharacteristics": [
+      "Chart materials: water ground, land band, white panels, navy ink; every neutral is tinted from water or ink.",
+      "Magenta means lit: only lights and counts of lights are magenta; pressed and active states are filled ink.",
+      "Signature move: light-characteristic glyphs that flash their group's rhythm (Q, Fl(2) 10s, F) and hold still under reduced motion.",
+      "Register, not cards: one headline sentence, then dense rows with the placing rule printed beside each entry.",
+      "Provenance states (stale, sample, error) use the amber and red washes, never a new colour."
+    ],
+    "rules": [
+      { "name": "The Lit Rule", "body": "Magenta appears only on what is lit: the light-characteristic glyphs, the wordmark flare, the KEV mark, and the counts of lights (the headline count, the Patch now count and its extent segment). Change and recency are said in ink (the current-week hatch, the new-since-visit change bar), never in magenta. It never fills a pressable; pressed and active controls are filled ink. Audit: no `.btn`, `.pin`, `.nav a` or `.extent-btn` rule sets a magenta background, and `.activity` and `.row-new` rules contain no `--light`.", "section": "colors" },
+      { "name": "The Tinted Neutral Rule", "body": "Every grey is mixed from water or ink; the palette has no achromatic value except Deep Water white. Audit: no hex with equal channels appears in `src/index.css` other than #ffffff.", "section": "colors" },
+      { "name": "The Sector Rule", "body": "State is said in one of three sector colours (amber due, red ransomware, green watchlist), each used as a trio of text, wash and line. A fourth state colour is not introduced; provenance states reuse amber (stale) and red (sample, error).", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Archivo Variable does every job through weight and width; a second sans or a serif is never introduced. Mono is for identifiers only. Audit: `font-family` is set in exactly two tokens, `--font` and `--font-mono`.", "section": "typography" },
+      { "name": "The Condensed Heading Rule", "body": "Headings that name a register or panel condense (width 88 to 90%); the counts beside them stay at 100% so numerals keep their tabular width.", "section": "typography" },
+      { "name": "The One Shadow Rule", "body": "There is exactly one drop shadow token and it is tinted ink. Glows, coloured shadows and hard offset shadows do not appear. Audit: `box-shadow` occurs in four rules, three using `--shadow` and the inset outline on `.activity-col:last-child .activity-bar`, and nothing else.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do tint every neutral from water or ink (#0f2238 through #e0eaf1); the only achromatic value is #ffffff for deep water.",
+      "Do keep Chart Magenta (#c2127a, #ff7cc8 at night) for lights and counts of lights, and fill pressed or active controls with Ink (#0f2238).",
+      "Do say state in the three sector trios only: amber (#7a4b00 / #fbeed0 / #e3b24a), red (#a8231b / #fbe3e0 / #e58a83), green (#1a6b45 / #ddf1e6 / #7cc39d).",
+      "Do set register and panel headings in Archivo Variable at width 88 to 90% and keep counts at 100% with tabular numerals.",
+      "Do use JetBrains Mono only for CVE ids, CVSS vectors, the share link and kbd.",
+      "Do hatch rather than fill what is shaded: the Context group in Rule Strong, the current week in Ink; Patch now is magenta and Watch is ink in every figure.",
+      "Do use 4px radius on controls and panels, 3px on badges, 2px on figures, and the pill only on follow chips.",
+      "Do lift panels with the single tinted shadow (`--shadow`) and a 1px Rule border, and separate rows with hairlines rather than space.",
+      "Do animate the light characteristics with `steps(1, end)` at their real rhythms (1.2s Q, 10s Fl(2)) and hold them lit under reduced motion.",
+      "Do keep prose at 68ch, the headline at 26ch and 44px (30px under 720px), left aligned."
+    ],
+    "donts": [
+      "Don't put magenta behind a button, link, nav item or pin; the build fills none of them with it.",
+      "Don't introduce a stray grey, pure black, a second accent, or a glow; the night theme is ECDIS night (#0b1521 water, #131f2d panels, #e4ecf4 ink), not an inverted palette.",
+      "Don't add a second type family or any uppercase, letter-spaced label; the register sets everything in sentence case at normal tracking.",
+      "Don't box the CVSS score; it is a 44px register figure beside its meta, coloured only by severity (red Critical, amber High).",
+      "Don't add shadows beyond `--shadow` and the inset ink outline on the current-week column, or hard offset shadows anywhere.",
+      "Don't render groups as a card grid; the queue is one column of registers with the placing rule printed in every row.",
+      "Don't let animation run under `prefers-reduced-motion: reduce`; the global rule cancels every animation and transition."
+    ]
+  }
+}

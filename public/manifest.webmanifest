@@ -1,0 +1,11 @@
+{
+  "name": "Patchlight",
+  "short_name": "Patchlight",
+  "description": "A calm, explainable radar for vulnerabilities that are actually being exploited.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e0eaf1",
+  "theme_color": "#efe5cc",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
